@@ -43,6 +43,8 @@ module RuboCop
           end
         end
 
+        def on_csend(_node); end
+
         private
 
         def check_empty_collection(node)

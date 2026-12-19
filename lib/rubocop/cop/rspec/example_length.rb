@@ -58,6 +58,7 @@ module RuboCop
 
           check_code_length(node)
         end
+        alias on_itblock on_block
 
         private
 

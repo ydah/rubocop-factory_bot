@@ -68,7 +68,7 @@ module RuboCop
         def on_send(node)
           focus_metadata(node) do |focus|
             add_offense(focus) do |corrector|
-              if focus.pair_type? || focus.str_type? || focus.sym_type?
+              if %i[pair str sym].include?(focus.type)
                 corrector.remove(with_surrounding(focus))
               elsif focus.send_type?
                 correct_send(corrector, focus)
@@ -76,6 +76,8 @@ module RuboCop
             end
           end
         end
+
+        def on_csend(_node); end
 
         private
 

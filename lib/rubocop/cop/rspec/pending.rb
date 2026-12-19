@@ -59,6 +59,8 @@ module RuboCop
           add_offense(node)
         end
 
+        def on_csend(_node); end
+
         private
 
         def skipped?(node)

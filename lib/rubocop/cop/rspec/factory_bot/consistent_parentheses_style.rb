@@ -79,6 +79,8 @@ module RuboCop
             end
           end
 
+          def on_csend(_node); end
+
           private
 
           def process_with_parentheses(node)

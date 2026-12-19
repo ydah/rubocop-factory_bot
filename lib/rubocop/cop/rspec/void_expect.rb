@@ -32,12 +32,14 @@ module RuboCop
 
           check_expect(node)
         end
+        alias on_csend on_send
 
         def on_block(node) # rubocop:disable InternalAffairs/NumblockHandler
           return unless expect_block?(node)
 
           check_expect(node)
         end
+        alias on_itblock on_block
 
         private
 
@@ -51,7 +53,8 @@ module RuboCop
           parent = expect.parent
           return true unless parent
           return true if parent.begin_type?
-          return true if parent.block_type? && parent.body == expect
+
+          true if parent.block_type? && parent.body == expect
         end
       end
     end

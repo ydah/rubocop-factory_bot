@@ -27,6 +27,7 @@ module RuboCop
             autocorrect(corrector, node)
           end
         end
+        alias on_itblock on_block
         alias on_numblock on_block
 
         def on_send(node)
@@ -36,16 +37,16 @@ module RuboCop
             autocorrect(corrector, node)
           end
         end
+        alias on_csend on_send
 
         private
 
         # @!method match_redundant_around_hook_block?(node)
         def_node_matcher :match_redundant_around_hook_block?, <<~PATTERN
-          (block
-            (send _ :around ...)
-            (args _?)
-            (send _ :run)
-          )
+          {
+            (block (send _ :around ...) (args (arg _a)) (send (lvar _a) :run))
+            (numblock (send _ :around ...) 1 (send (lvar :_1) :run))
+          }
         PATTERN
 
         # @!method match_redundant_around_hook_send?(node)

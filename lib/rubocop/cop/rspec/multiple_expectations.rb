@@ -67,7 +67,7 @@ module RuboCop
         MSG = 'Example has too many expectations [%<total>d/%<max>d].'
 
         ANYTHING = ->(_node) { true }
-        TRUE = ->(node) { node.true_type? }
+        TRUE = :true_type?.to_proc
 
         # @!method aggregate_failures?(node)
         def_node_matcher :aggregate_failures?, <<-PATTERN
@@ -98,6 +98,7 @@ module RuboCop
 
           flag_example(node, expectation_count: expectations_count)
         end
+        alias on_itblock on_block
 
         private
 

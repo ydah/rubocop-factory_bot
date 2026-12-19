@@ -89,6 +89,8 @@ module RuboCop
             end
           end
 
+          def on_itblock(node); end
+
           def on_send(node)
             return unless style == :n_times
 
@@ -99,6 +101,7 @@ module RuboCop
               end
             end
           end
+          alias on_csend on_send
 
           private
 

@@ -66,7 +66,7 @@ module RuboCop
 
         def on_send(node)
           expect_literal(node) do |actual, matcher, expected|
-            add_offense(actual.source_range) do |corrector|
+            add_offense(actual) do |corrector|
               next unless SUPPORTED_MATCHERS.include?(matcher)
               next if literal?(expected)
 
@@ -74,6 +74,7 @@ module RuboCop
             end
           end
         end
+        alias on_csend on_send
 
         private
 

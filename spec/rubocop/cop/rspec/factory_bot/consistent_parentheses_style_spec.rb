@@ -342,7 +342,7 @@ RSpec.describe RuboCop::Cop::RSpec::FactoryBot::ConsistentParenthesesStyle do
     end
 
     context 'when create and first argument are on same line' do
-      it 'register an offense' do
+      it 'registers an offense' do
         expect_offense(<<~RUBY)
           create(:user,
           ^^^^^^ Prefer method call without parentheses

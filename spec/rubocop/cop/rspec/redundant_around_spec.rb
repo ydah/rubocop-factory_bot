@@ -51,7 +51,7 @@ RSpec.describe RuboCop::Cop::RSpec::RedundantAround do
     end
   end
 
-  context 'with redundant numblock `around`' do
+  context 'with redundant numblock `around`', :ruby27 do
     it 'registers offense' do
       expect_offense(<<~RUBY)
         around do
